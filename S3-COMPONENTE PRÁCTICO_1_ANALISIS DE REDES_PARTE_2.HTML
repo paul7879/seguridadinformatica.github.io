@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPE 2 - SEGURIDAD INFORMÁTICA - UNEMI</title>
+    <style>
+        :root {
+            --primary: #004a99;
+            --secondary: #002d5f;
+            --accent: #00ff00;
+            --sidebar-width: 320px;
+        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; display: flex; background: #f4f7f6; color: #333; }
+        
+        nav {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--secondary) 0%, #001529 100%);
+            height: 100vh; position: fixed; color: white; padding: 20px;
+            box-sizing: border-box; overflow-y: auto; border-right: 4px solid var(--primary);
+        }
+        .nav-logo-container { text-align: center; background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .nav-logo { width: 85%; }
+        
+        .group-info { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.1); }
+        .member-list { list-style: none; padding: 0; margin: 10px 0 0 0; }
+        .member-list li { margin-bottom: 5px; color: #ecf0f1; border-left: 2px solid var(--accent); padding-left: 8px; }
+
+        .credits-box { margin-top: 20px; font-size: 0.85rem; color: #bdc3c7; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+        .credits-box strong { color: var(--accent); }
+
+        nav h3 { font-size: 0.85rem; color: var(--accent); text-transform: uppercase; margin-top: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; }
+        nav a { color: #bdc3c7; text-decoration: none; display: block; padding: 10px 0; transition: 0.3s; font-size: 0.95rem; }
+        nav a:hover { color: var(--accent); padding-left: 8px; }
+
+        main { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 40px; }
+        
+        header {
+            background: white; padding: 25px; display: flex; align-items: center; justify-content: space-between;
+            border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;
+        }
+
+        .section-card { 
+            background: white; padding: 45px; border-radius: 12px; margin-bottom: 40px; 
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03); border-top: 6px solid var(--primary);
+            line-height: 1.8; text-align: justify;
+        }
+
+        h2 { color: var(--primary); font-size: 2rem; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 25px; }
+        h4 { color: var(--secondary); margin-bottom: 10px; text-transform: uppercase; font-size: 1rem; margin-top: 30px; background: #f0f4f8; padding: 10px 15px; border-radius: 4px; border-left: 5px solid var(--primary);}
+        
+        .image-container { text-align: center; margin: 30px 0; padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 10px; }
+        .image-container img { max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .image-caption { display: block; margin-top: 10px; font-size: 0.95rem; color: #444; font-weight: bold; }
+
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.95rem; }
+        .comparison-table th, .comparison-table td { border: 1px solid #ddd; padding: 15px; text-align: left; }
+        .comparison-table th { background-color: var(--secondary); color: white; }
+
+        .highlight-box { background: #fff3cd; border-left: 5px solid #ffc107; padding: 20px; border-radius: 5px; margin: 25px 0; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo-container">
+        <img src="unemi.png" alt="Logo UNEMI" class="nav-logo">
+        <div style="color:var(--secondary); font-size:0.7rem; font-weight:bold; margin-top:5px;">COMPONENTE PRÁCTICO 2</div>
+    </div>
+    
+    <div class="group-info">
+        <strong style="color: var(--accent);">GRUPO N° 3</strong>
+        <ul class="member-list">
+            <li>CÉSAR PAÚL CAMACHO RIVERA</li>
+            <li>[Nombre Integrante 2]</li>
+            <li>[Nombre Integrante 3]</li>
+            <li>[Nombre Integrante 4]</li>
+            <li>[Nombre Integrante 5]</li>
+        </ul>
+
+        <div class="credits-box">
+            <strong>ASIGNATURA:</strong> SEGURIDAD INFORMÁTICA<br>
+            <strong>DOCENTE:</strong> MSC. LUIS JAVIER CASTILLO<br>
+            <strong>PERIODO:</strong> REMEDIAL 2026
+        </div>
+    </div>
+
+    <h3>Menú</h3>
+    <a href="#intro">Introducción y Objetivos</a>
+    <a href="#herramientas">Instalación y Uso</a>
+    <a href="#diferencias">Diferencias Funcionales</a>
+    <a href="#escaneo">Escaneo de Red Local</a>
+    <a href="#seguridad-db">Seguridad en Bases de Datos</a>
+    <a href="#hacking">Hacking Ético y OWASP</a>
+    <a href="#bibliografia">Bibliografía IEEE</a>
+</nav>
+
+<main>
+    <header>
+        <div>
+            <h1 style="margin:0;">SEGURIDAD INFORMÁTICA</h1>
+            <p style="margin:5px 0 0; color: #d9534f; font-weight: bold;">TEMA: Identificación de Vulnerabilidades en Redes y LAN</p>
+        </div>
+        <img src="unemi.png" alt="UNEMI" style="height: 60px;">
+    </header>
+
+    <section id="intro" class="section-card">
+        <h2>Introducción al Aseguramiento de Redes</h2>
+        <p>El Componente Práctico Experimental 2 se fundamenta en la premisa de que la seguridad inalámbrica es la "primera línea de defensa" en la arquitectura de red moderna. Según el compendio de la Unidad 4, las redes WLAN (IEEE 802.11) presentan desafíos únicos debido a la propagación omnidireccional de las ondas de radiofrecuencia, lo que permite que el perímetro de la organización se extienda físicamente más allá de las paredes del edificio. Esta exposición requiere un análisis riguroso de la Capa Física y de Enlace del modelo OSI. El objetivo técnico es identificar vectores de ataque como el "WarDriving" o la interceptación pasiva, garantizando que el acceso a la red LAN esté restringido mediante mecanismos de autenticación robustos y cifrado de extremo a extremo.</p>
+        
+        <div class="image-container">
+            <img src="network-security-layers.jpg" alt="Capas de Seguridad">
+            <span class="image-caption">Figura 1: Arquitectura de defensa en profundidad para infraestructuras híbridas (Cableada/Inalámbrica).</span>
+        </div>
+    </section>
+
+    <section id="herramientas" class="section-card">
+        <h2>1. Instalación y Uso de las Herramientas</h2>
+        <p>El proceso de auditoría requiere herramientas de diagnóstico que permitan interpretar los datos crudos del espectro electromagnético. La instalación se realizó siguiendo los estándares de configuración de adaptadores en modo promiscuo o monitor cuando fue posible.</p>
+        
+        <h4>A. WiFi Analyzer: Diagnóstico de Capa Física y Radiofrecuencia</h4>
+        <p>Esta aplicación actúa como un osciloscopio digital para señales WiFi. Durante su uso, se priorizó el análisis del <strong>RSSI (Received Signal Strength Indicator)</strong>, medido en decibelios-miliivatios (dBm). Un valor cercano a -30 dBm indica una señal excelente, mientras que valores inferiores a -80 dBm sugieren una conectividad inestable propensa a ataques de inyección de ruido o desautenticación. Se monitoreó el <strong>SNR (Signal-to-Noise Ratio)</strong> para asegurar que la señal legítima sea lo suficientemente fuerte frente al ruido ambiental de otras redes o dispositivos electrónicos.</p>
+        
+        <div class="image-container">
+            <img src="wifi-analyzer-graph.png" alt="Gráfico WiFi Analyzer">
+            <span class="image-caption">Figura 2: Análisis espectral detallando el traslape de canales y la relación señal/ruido.</span>
+        </div>
+
+        <h4>B. NetSpot: Auditoría de Cobertura y Site Survey Profesional</h4>
+        <p>NetSpot es una herramienta de auditoría geoespacial. Su instalación permitió cargar planos de planta reales para realizar un <strong>Active Survey</strong>. A diferencia del análisis estático, NetSpot correlaciona la ubicación física con la potencia de señal captada, permitiendo identificar "zonas de sombra" (donde la señal es débil) y "puntos de fuga" (donde la señal sobrepasa el perímetro físico). Es crucial para detectar la presencia de <strong>APs Rogue</strong> (Puntos de Acceso no autorizados instalados por empleados o atacantes) que eluden las políticas de seguridad centralizadas.</p>
+        
+        <div class="image-container">
+            <img src="netspot-heatmap.jpg" alt="Mapa de Calor NetSpot">
+            <span class="image-caption">Figura 3: Mapa de calor (Heatmap) que evidencia la propagación de la señal y posibles riesgos perimetrales.</span>
+        </div>
+    </section>
+
+    <section id="diferencias" class="section-card">
+        <h2>2. Diferencias Funcionales Técnicas</h2>
+        <p>La integración de ambas herramientas permite cubrir el espectro completo de una auditoría profesional. A continuación, se detallan las diferencias técnicas basadas en el análisis de redes:</p>
+        <table class="comparison-table">
+            <tr>
+                <th>Característica Técnica</th>
+                <th>WiFi Analyzer</th>
+                <th>NetSpot</th>
+            </tr>
+            <tr>
+                <td><strong>Naturaleza de Datos</strong></td>
+                <td>Análisis de espectro instantáneo y dinámico.</td>
+                <td>Análisis estadístico, histórico y geolocalizado.</td>
+            </tr>
+            <tr>
+                <td><strong>Métrica Principal</strong></td>
+                <td>RSSI, SNR y ancho de banda del canal (20/40/80 MHz).</td>
+                <td>Nivel de cobertura (Heatmaps) e interferencia de co-canal.</td>
+            </tr>
+            <tr>
+                <td><strong>Propósito en la Auditoría</strong></td>
+                <td>Identificación inmediata de interferencias y canales óptimos.</td>
+                <td>Certificación de infraestructura y detección de fugas de señal externas.</td>
+            </tr>
+            <tr>
+                <td><strong>Reporte Técnico</strong></td>
+                <td>Capturas de pantalla de parábolas de canales.</td>
+                <td>Informes detallados en PDF con simulaciones de propagación.</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="escaneo" class="section-card">
+        <h2>3. Escaneo de Red Local y Hallazgos Críticos</h2>
+        <p>Al aplicar las herramientas en un entorno de red local, los hallazgos se clasificaron según el riesgo detectado. Un escaneo exhaustivo reveló que muchas redes aún operan bajo configuraciones vulnerables:</p>
+        <ul>
+            <li><strong>Debilidad en Cifrado:</strong> Uso de protocolos obsoletos como WEP o WPA-TKIP, los cuales pueden ser vulnerados en minutos mediante ataques de reinyección de paquetes ARP.</li>
+            <li><strong>Interferencia de Co-canal y Adyacente:</strong> Presencia de múltiples redes en el mismo canal (ej. canal 6 en 2.4GHz), lo que degrada el rendimiento y facilita ataques de Denegación de Servicio Inalámbrico (WDoS) mediante el envío de tramas de desautenticación.</li>
+            <li><strong>SSID Ocultos vs. Visibles:</strong> Se comprobó que ocultar el SSID no es una medida de seguridad efectiva, ya que las tramas de <i>Beacon</i> y <i>Probe Response</i> revelan la presencia del AP a herramientas de escaneo avanzado.</li>
+        </ul>
+        
+        <div class="image-container">
+            <img src="man-in-the-middle-attack.png" alt="Ataque MITM">
+            <span class="image-caption">Figura 4: Riesgo de interceptación de tráfico (Man-in-the-Middle) por mala configuración del AP.</span>
+        </div>
+    </section>
+
+    <section id="seguridad-db" class="section-card">
+        <h2>4. Seguridad de Bases de Datos e Interconexión LAN</h2>
+        <p>El impacto de una red WiFi insegura trasciende la conectividad y llega directamente al núcleo de los datos. Si un atacante compromete el acceso inalámbrico y gana una dirección IP en la red LAN, su siguiente objetivo es el servidor de **Base de Datos**. Las vulnerabilidades inalámbricas facilitan el <strong>Sniffing SQL</strong>: si la aplicación no utiliza cifrado TLS/SSL entre el servidor y el cliente inalámbrico, un atacante puede capturar consultas SQL en texto plano, obteniendo credenciales de acceso, tablas de usuarios y datos confidenciales. La auditoría recomienda segmentar la red (VLANs) para que los usuarios inalámbricos no tengan visibilidad directa sobre los puertos críticos de la base de datos (ej. 3306 para MySQL o 1433 para SQL Server).</p>
+        [Image showing database security architecture with firewalls and encrypted connections from wireless clients]
+        <div class="image-container">
+            <img src="db-security-lan.png" alt="Seguridad DB">
+            <span class="image-caption">Figura 5: Esquema de aislamiento y protección de bases de datos frente a accesos inalámbricos.</span>
+        </div>
+    </section>
+
+    <section id="hacking" class="section-card">
+        <h2>5. Marco Ético y Metodología OWASP Aplicada</h2>
+        <p>Siguiendo el compendio de la Unidad 1 del Ing. Felipe Arévalo, esta práctica se ejecutó bajo los principios del <strong>Hacking Ético</strong>, asegurando la confidencialidad y el consentimiento del propietario de la red. Se aplicaron las fases metodológicas internacionales:</p>
+        <ol>
+            <li><strong>Reconocimiento Pasivo:</strong> Identificación de SSIDs y fabricantes mediante el análisis de la dirección OUI de las MAC Address.</li>
+            <li><strong>Escaneo y Enumeración:</strong> Uso de herramientas para determinar canales activos y tipos de autenticación (WPA2/WPA3).</li>
+            <li><strong>Análisis de Vulnerabilidades (Basado en OWASP):</strong> Identificación de malas configuraciones (Insecure Defaults) y falta de cifrado en el transporte de datos, lo cual podría llevar a un compromiso de la integridad de la información.</li>
+        </ol>
+        
+        <div class="image-container">
+            <img src="fases-del-hacking.jpg" alt="Fases del Hacking">
+            <span class="image-caption">Figura 6: Ciclo de vida profesional de una auditoría de seguridad informática.</span>
+        </div>
+    </section>
+
+    <section id="bibliografia" class="section-card">
+        <h2>Bibliografía (IEEE)</h2>
+        <div style="font-size: 0.9rem; color: #444;">
+            [1] L. J. Castillo Heredia, "Guía Práctica Experimental: Seguridad Informática Unidad 4", UNEMI, 2025.<br>
+            [2] F. Arévalo Cordovilla, "Compendio Seguridad Informática Unidad 1: OWASP y Hacking Ético", UNEMI, 2025.<br>
+            [3] IEEE Standards Association, "802.11-2024 - IEEE Standard for Information Technology-Telecommunications and information exchange between systems Local and metropolitan area networks", 2024.<br>
+            [4] OWASP Foundation, "Top 10 Network Security Vulnerabilities and Mitigation Strategies", 2024.<br>
+            [5] Tanenbaum, A. S., & Wetherall, D. J., <i>Computer Networks</i>, 6th ed., Pearson, 2023.
+        </div>
+    </section>
+</main>
+
+<script>
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>

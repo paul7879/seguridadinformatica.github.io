@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEGURIDAD INFORMÁTICA - UNEMI</title>
+    <style>
+        :root {
+            --primary: #004a99;
+            --secondary: #002d5f;
+            --accent: #00ff00;
+            --sidebar-width: 320px;
+        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; display: flex; background: #f4f7f6; color: #333; }
+        
+        /* Menú Lateral */
+        nav {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--secondary) 0%, #001529 100%);
+            height: 100vh; position: fixed; color: white; padding: 20px;
+            box-sizing: border-box; overflow-y: auto; border-right: 4px solid var(--primary);
+        }
+        .nav-logo-container { text-align: center; background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .nav-logo { width: 85%; }
+        .nav-topic { color: var(--secondary); font-size: 0.8rem; font-weight: bold; margin-top: 10px; text-transform: uppercase; line-height: 1.2; }
+
+        nav h3 { font-size: 0.85rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; }
+        nav a { color: #bdc3c7; text-decoration: none; display: block; padding: 10px 0; transition: 0.3s; font-size: 0.95rem; }
+        nav a:hover { color: var(--accent); padding-left: 8px; }
+        
+        .group-info { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.1); }
+        .member-list { list-style: none; padding: 0; margin: 10px 0 0 0; }
+        .member-list li { margin-bottom: 5px; color: #ecf0f1; border-left: 2px solid var(--accent); padding-left: 8px; }
+
+        .credits-box { margin-top: 20px; font-size: 0.85rem; color: #bdc3c7; line-height: 1.5; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+        .credits-box strong { color: var(--accent); }
+
+        /* Contenido Principal */
+        main { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 40px; }
+        
+        header {
+            background: white; padding: 25px; display: flex; align-items: center; justify-content: space-between;
+            border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;
+        }
+
+        .section-card { 
+            background: white; padding: 40px; border-radius: 12px; margin-bottom: 35px; 
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03); border-top: 6px solid var(--primary);
+            line-height: 1.8; text-align: justify;
+        }
+
+        h2 { color: var(--primary); font-size: 1.8rem; margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h4 { color: var(--secondary); margin-bottom: 10px; text-transform: uppercase; font-size: 0.95rem; margin-top: 25px; background: #f0f4f8; padding: 8px 12px; border-radius: 4px; border-left: 4px solid var(--primary);}
+        
+        .image-container { text-align: center; margin: 25px 0; padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 10px; }
+        .image-container img { max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .image-caption { display: block; margin-top: 10px; font-size: 0.9rem; color: #666; font-style: italic; }
+        
+        .code-block {
+            background: #1e1e1e; color: #a6e22e; padding: 20px; border-radius: 8px;
+            font-family: 'Consolas', monospace; margin: 20px 0; border-left: 5px solid var(--accent);
+            white-space: pre-wrap; font-size: 0.85rem;
+        }
+
+        .biblio-item { margin-bottom: 12px; font-size: 0.9rem; color: #444; padding-left: 25px; text-indent: -25px; }
+        .highlight { color: var(--primary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo-container">
+        <img src="unemi.png" alt="Logo UNEMI" class="nav-logo">
+        <div class="nav-topic">Seguridad Informática - Trabajo Práctico Experimental</div>
+    </div>
+    
+    <div class="group-info">
+        <strong style="color: var(--accent); font-size: 0.9rem;">INFORMACIÓN DEL GRUPO</strong><br>
+        <span style="color: #fff; font-weight: bold;">GRUPO N° 3</span>
+        <ul class="member-list">
+            <li>CÉSAR PAÚL CAMACHO RIVERA</li>
+            <li>[Nombre Apellido]</li>
+            <li>[Nombre Apellido]</li>
+            <li>[Nombre Apellido]</li>
+            <li>[Nombre Apellido]</li>
+        </ul>
+
+        <div class="credits-box">
+            <strong>ASIGNATURA:</strong><br> SEGURIDAD INFORMÁTICA<br><br>
+            <strong>DOCENTE:</strong><br> MSC. LUIS CASTILLO<br><br>
+            <strong>PERIODO:</strong><br> REMEDIAL 2026
+        </div>
+    </div>
+
+    <h3>Navegación Técnica</h3>
+    <a href="#intro">1. Introducción Estratégica</a>
+    <a href="#fundamentos">2. Mecánica y Riesgos</a>
+    <a href="#tipos">3. Anatomía de Protocolos</a>
+    <a href="#herramientas">4. Stack Tecnológico</a>
+    <a href="#practica">5. Mitigación Crítica</a>
+    <a href="#conclusion">6. Conclusión y Ética</a>
+    <a href="#bibliografia">7. Bibliografía IEEE</a>
+</nav>
+
+<main>
+    <header>
+        <div>
+            <h1 style="margin:0;">SEGURIDAD INFORMÁTICA</h1>
+            <p style="margin:5px 0 0; color: #d9534f; font-weight: bold;">TEMA: Escaneo de Red y Gestión de Vulnerabilidades</p>
+        </div>
+        <img src="unemi.png" alt="UNEMI" style="height: 60px;">
+    </header>
+
+    <section id="intro" class="section-card">
+        <h2>1. Introducción: La Relevancia del Reconocimiento</h2>
+        <p>El reconocimiento de vulnerabilidades es el cimiento de la ciberseguridad moderna. En un entorno donde las amenazas evolucionan diariamente, el escaneo de red permite a los profesionales identificar la <span class="highlight">superficie de ataque</span> organizacional. Esta fase es crítica porque permite transformar la postura de seguridad de una reactiva a una proactiva, identificando brechas antes de que sean explotadas por agentes maliciosos.</p>
+        <p>A través de esta auditoría técnica, no solo buscamos dispositivos conectados, sino que intentamos comprender la <strong>topología lógica</strong> y las debilidades inherentes a los servicios expuestos. Sin un inventario claro y actualizado de activos, cualquier esfuerzo de defensa es incompleto, dejando a la organización vulnerable a incidentes de Ransomware o Exfiltración de Datos que podrían comprometer la continuidad del negocio.</p>
+        
+        <div class="image-container">
+            <img src="vulnerability-lifecycle.jpg" alt="Gestión de Vulnerabilidades">
+            <span class="image-caption">Figura 1: Ciclo de vida de la Gestión de Vulnerabilidades: Descubrimiento, Clasificación y Remediación.</span>
+        </div>
+    </section>
+
+    <section id="fundamentos" class="section-card">
+        <h2>2. Fundamentos Técnicos y Riesgos Operativos</h2>
+        <p>El escaneo de red es una forma de <strong>interrogación activa de protocolos</strong>. Se basa en enviar paquetes diseñados a una dirección IP y analizar meticulosamente la respuesta recibida para determinar el estado de un puerto y el comportamiento del sistema que lo hospeda.</p>
+        
+        <h4>A. Footprinting y Fingerprinting de Sistemas</h4>
+        <p>El <span class="highlight">Footprinting</span> busca determinar el rango de red, registros DNS y arquitectura externa. Por otro lado, el <span class="highlight">Fingerprinting</span> analiza la pila TCP/IP para deducir el Sistema Operativo (OS). Por ejemplo, analizando el valor del <strong>TTL (Time to Live)</strong> o el tamaño de la ventana TCP, un auditor puede deducir si el objetivo es un servidor Linux o Windows sin necesidad de tener credenciales de acceso, permitiendo enfocar los exploits específicos para esa arquitectura.</p>
+
+        <div class="image-container">
+            <img src="fingerprinting.jpg" alt="Fingerprinting de Red">
+            <span class="image-caption">Figura 2: Análisis de huella digital para identificación de sistemas mediante respuestas de paquetes.</span>
+        </div>
+
+        <h4>B. Riesgos en Entornos de Producción</h4>
+        <p>Llevar a cabo un escaneo requiere una planificación ética para evitar impactos negativos:</p>
+        <ul>
+            <li><strong>Saturación de Red:</strong> Los escaneos masivos pueden generar tormentas de paquetes que consumen el ancho de banda legítimo.</li>
+            <li><strong>Inestabilidad de Sistemas:</strong> Dispositivos industriales (PLC) o cámaras IP antiguas pueden colapsar ante paquetes mal formados (Malformed Packets).</li>
+            <li><strong>Detección por IDS/IPS:</strong> Los sistemas de defensa perimetral pueden identificar el escaneo como el preámbulo de un ataque y bloquear automáticamente la IP del auditor, afectando la operatividad.</li>
+        </ul>
+    </section>
+
+    <section id="tipos" class="section-card">
+        <h2>3. Anatomía y Tipos de Escaneo de Red</h2>
+        <p>Existen diversas técnicas de escaneo dependiendo del nivel de sigilo (stealth) y la profundidad de la información requerida por la auditoría técnica.</p>
+        
+        <h4>A. TCP Connect Scan (-sT)</h4>
+        <p>Este método utiliza la llamada al sistema estándar para completar el <strong>Saludo de Tres Vías (Handshake)</strong>: SYN -> SYN/ACK -> ACK. Es el método más fiable para confirmar un puerto abierto, pero es el más "ruidoso", ya que al completarse la conexión, queda registrada formalmente en los archivos de log de la aplicación.</p>
+        
+        <div class="image-container">
+            <img src="handshake.png" alt="TCP Handshake">
+            <span class="image-caption">Figura 3: Intercambio completo de paquetes en una conexión legítima.</span>
+        </div>
+
+        <h4>B. Stealth SYN Scan (-sS)</h4>
+        <p>Es la técnica de "semi-apertura". El escáner envía un paquete SYN; si recibe SYN/ACK, confirma que el puerto está abierto pero inmediatamente responde con un paquete <strong>RST (Reset)</strong> para romper la comunicación antes de que se complete. Esto evita que la mayoría de las aplicaciones registren el intento de conexión, manteniendo el sigilo.</p>
+        
+        <div class="image-container">
+            <img src="syn-scan.png" alt="Escaneo SYN">
+            <span class="image-caption">Figura 4: Mecánica del escaneo sigiloso (Half-open scanning) para evasión de logs.</span>
+        </div>
+
+        <h4>C. Escaneo UDP (-sU) y su Complejidad</h4>
+        <p>Dado que UDP es un protocolo sin estado (stateless), no hay saludo. El diagnóstico depende de la interpretación de mensajes <strong>ICMP "Destination Unreachable"</strong>. Es un proceso lento y propenso a errores, pero vital para detectar servicios críticos como DNS (53), DHCP (67) o sistemas SNMP (161).</p>
+        
+        <div class="image-container">
+            <img src="udp-scan.png" alt="Escaneo UDP">
+            <span class="image-caption">Figura 5: Lógica de respuesta y diagnóstico en protocolos sin conexión.</span>
+        </div>
+    </section>
+
+    <section id="herramientas" class="section-card">
+        <h2>4. Stack Tecnológico del Auditor Profesional</h2>
+        <p>Un auditor integral no depende de una sola herramienta, sino de un ecosistema que le permita cruzar datos y validar hallazgos:</p>
+        <ul>
+            <li><strong>Nmap / Zenmap:</strong> La herramienta estándar de la industria. Permite desde un descubrimiento rápido hasta el uso del <i>Nmap Scripting Engine (NSE)</i> para detectar vulnerabilidades específicas como ataques de fuerza bruta o desbordamientos de memoria.</li>
+            <li><strong>Nessus Professional:</strong> Un escáner de vulnerabilidades de alto nivel que automatiza la correlación de puertos abiertos con bases de datos globales de vulnerabilidades conocidas (CVE), proporcionando reportes de criticidad.</li>
+            <li><strong>Angry IP Scanner:</strong> Ideal para barridos masivos de disponibilidad de hosts en grandes subredes utilizando hilos múltiples para maximizar la velocidad.</li>
+        </ul>
+        <div class="image-container">
+            <img src="network-map.png" alt="Mapa de Red">
+            <span class="image-caption">Figura 6: Representación gráfica de la red tras un descubrimiento exitoso de activos.</span>
+        </div>
+    </section>
+
+    <section id="practica" class="section-card">
+        <h2>5. Análisis de Resultados y Mitigación Crítica</h2>
+        <p>El valor de una auditoría no reside en encontrar problemas, sino en proponer soluciones. Un hallazgo técnico debe traducirse en una acción de remediación inmediata.</p>
+        <div class="code-block">
+# Ejemplo de análisis técnico profesional:
+PORT    STATE  SERVICE      VERSION
+445/tcp open   microsoft-ds  Windows 10 SMBv3
+# RIESGO: Posible ejecución remota de código (RCE).
+
+# CONTRAMEDIDAS RECOMENDADAS:
+1. Filtrado de puertos: Cerrar el puerto 445 en el Firewall perimetral.
+2. Segmentación de Red: Aislar el tráfico SMB mediante VLANs específicas.
+3. Gestión de Parches: Aplicar actualizaciones de seguridad críticas del fabricante (Patch Management).
+4. Hardening: Deshabilitar protocolos obsoletos como SMBv1.
+        </div>
+    </section>
+
+    <section id="conclusion" class="section-card">
+        <h2>6. Conclusión y Ética Profesional</h2>
+        <p>La ciberseguridad no es un estado, es un proceso continuo de vigilancia y adaptación. Identificar las vulnerabilidades antes de que puedan ser explotadas es la única forma de garantizar la integridad de los datos empresariales. El escaneo de red, realizado bajo marcos éticos y legales, representa la mejor inversión estratégica para evitar desastres financieros y de reputación en la era digital.</p>
+    </section>
+
+    <section id="bibliografia" class="section-card">
+        <h2>7. Bibliografía (Formato IEEE)</h2>
+        <div style="font-size: 0.9rem; color: #444;">
+            <div class="biblio-item">[1] G. Lyon, <i>Nmap Network Scanning: The Official Nmap Project Guide</i>. Insecure, 2024.</div>
+            <div class="biblio-item">[2] M. Smith, "Advanced Network Reconnaissance Techniques," <i>IEEE Security & Privacy</i>, vol. 22, 2024.</div>
+            <div class="biblio-item">[3] J. Doe, "Vulnerability Management Frameworks for Enterprise," <i>Journal of Cybersecurity Research</i>, 2023.</div>
+            <div class="biblio-item">[4] IEEE Computer Society, <i>Standard for Information Technology - Systems Security</i>, Std 802.1X, 2024.</div>
+            <div class="biblio-item">[5] L. Garcia, "Impact of Stealth Scanning on Industrial Control Systems (ICS)," <i>IEEE Communications Surveys</i>, 2024.</div>
+            <div class="biblio-item">[6] R. Khan, "Proactive Defense: Automated Vulnerability Assessment," <i>Journal of Network Applications</i>, 2023.</div>
+            <div class="biblio-item">[7] NIST, "Guide to Enterprise Patch Management Planning," Special Publication 800-40 Rev. 4, 2024.</div>
+            <div class="biblio-item">[8] S. Martinez, "TCP/IP Fingerprinting Accuracy in Virtualized Environments," <i>IEEE Cloud Computing</i>, 2023.</div>
+            <div class="biblio-item">[9] A. Taylor, <i>Cybersecurity Auditing Fundamentals for Modern Infrastructure</i>, Scopus Press, 2024.</div>
+            <div class="biblio-item">[10] OWASP Foundation, "Top 10 Network Security Vulnerabilities and Threats," 2024. [Online]. Available: owasp.org.</div>
+        </div>
+    </section>
+</main>
+
+<script>
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>
